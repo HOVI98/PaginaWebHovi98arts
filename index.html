@@ -875,6 +875,17 @@ body:not(.nav-sticky) .tab-nav-actions {
   color: var(--crimson-glow);
 }
 
+
+.portfolio-view { cursor:zoom-in; }
+.pair-card img.portfolio-view, .map-slide img.portfolio-view { position:relative; object-fit:contain; object-position:center; }
+.pair-card:hover img.portfolio-view, .av3d-carousel:hover img.portfolio-view { transform:none; }
+.portfolio-view ~ .pair-label, .portfolio-view ~ .map-slide-label { pointer-events:none; }
+#portfolioZoom { margin:auto; background:#0a0508; color:var(--cream); border:1px solid var(--gold); border-radius:12px; max-width:96vw; max-height:96dvh; padding:0; }
+#portfolioZoom::backdrop { background:rgba(8,4,8,.92); }
+#portfolioZoom img { display:block; max-width:95vw; max-height:83dvh; margin:auto; cursor:zoom-out; }
+#portfolioZoom p { padding:12px; text-align:center; }
+#portfolioZoom button { position:absolute; top:6px; right:6px; background:#080408de; border:1px solid var(--gold); border-radius:50%; color:var(--cream); width:38px; height:38px; font-size:24px; cursor:pointer; }
+#av3dDots { flex-wrap:wrap; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -1148,6 +1159,21 @@ body:not(.nav-sticky) .tab-nav-actions {
         <div class="avatar-slide">
           <div class="avatar-pair">
             <div class="pair-card">
+              <span class="badge-2d" data-es="Ref · IA" data-en="AI ref">Ref · IA</span>
+              <div class="av3d-slide-bg" style="background-image:url(portfolio/kiara-ref.webp)"></div>
+              <img class="portfolio-view" src="portfolio/kiara-ref.webp" alt="Kiara · Referencia generada con IA" data-alt="Kiara · AI-generated reference">
+              <div class="pair-label"><em>Kiara</em> — <span data-es="Referencia IA" data-en="AI reference">Referencia IA</span></div>
+            </div>
+            <div class="pair-card">
+              <span class="badge-3d">3D VRChat</span>
+              <img class="portfolio-view" src="portfolio/kiara.webp" alt="Kiara · VRChat 3D">
+              <div class="pair-label"><em>Kiara</em> — <span data-es="Resultado 3D" data-en="3D result">Resultado 3D</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="avatar-slide">
+          <div class="avatar-pair">
+            <div class="pair-card">
               <span class="badge-2d">2D Ref</span>
               <img id="img-nekkowa2d" alt="Nekkowa referencia 2D">
               <div class="pair-label"><em>Nekkowa</em> &mdash; <span id="avPairLabel1">Referencia 2D</span></div>
@@ -1180,6 +1206,7 @@ body:not(.nav-sticky) .tab-nav-actions {
     <div class="pair-dots" id="avatarDots">
       <button class="pair-dot active" onclick="goAvatar(0)"></button>
       <button class="pair-dot" onclick="goAvatar(1)"></button>
+      <button class="pair-dot" onclick="goAvatar(2)"></button>
     </div>
 
     <!-- ── GALERÍA 3D ── -->
@@ -1187,6 +1214,8 @@ body:not(.nav-sticky) .tab-nav-actions {
       <p class="sec-label" id="av3dLabel" style="margin-bottom:16px;">✦ Galería 3D</p>
       <div class="av3d-carousel" id="av3dCarousel">
         <div class="av3d-track" id="av3dTrack">
+          <div class="av3d-slide"><div class="av3d-slide-bg" style="background-image:url(portfolio/kiara.webp)"></div><img class="portfolio-view" src="portfolio/kiara.webp" alt="Kiara · VRChat 3D"><span class="badge-3d">Kiara</span></div>
+          <div class="av3d-slide"><div class="av3d-slide-bg" style="background-image:url(portfolio/kiara-detalle.webp)"></div><img class="portfolio-view" src="portfolio/kiara-detalle.webp" alt="Kiara · VRChat 3D"><span class="badge-3d">Kiara</span></div>
           <div class="av3d-slide"><div class="av3d-slide-bg" id="av3d-bg-1"></div><img id="img-av3d-1" alt="Avatar 3D"></div>
           <div class="av3d-slide"><div class="av3d-slide-bg" id="av3d-bg-2"></div><img id="img-av3d-2" alt="Avatar 3D"></div>
           <div class="av3d-slide"><div class="av3d-slide-bg" id="av3d-bg-3"></div><img id="img-av3d-3" alt="Avatar 3D"></div>
@@ -1222,6 +1251,8 @@ body:not(.nav-sticky) .tab-nav-actions {
         <button class="pair-dot" onclick="goAv3d(12)"></button>
         <button class="pair-dot" onclick="goAv3d(13)"></button>
         <button class="pair-dot" onclick="goAv3d(14)"></button>
+        <button class="pair-dot" onclick="goAv3d(15)"></button>
+        <button class="pair-dot" onclick="goAv3d(16)"></button>
       </div>
     </div>
 
@@ -1384,6 +1415,10 @@ body:not(.nav-sticky) .tab-nav-actions {
     <div class="map-carousel" id="mapCarousel">
       <div class="map-track" id="mapTrack">
         <div class="map-slide">
+          <img class="portfolio-view" src="portfolio/mundobonito.webp" alt="MundoBonito · Cielo estrellado" data-alt="MundoBonito · Starry sky">
+          <div class="map-slide-label" data-es="MundoBonito · Cielo estrellado" data-en="MundoBonito · Starry sky">MundoBonito · Cielo estrellado</div>
+        </div>
+        <div class="map-slide">
           <img id="img-map1" alt="Mundo VRChat">
           <div class="map-slide-label" id="mapLabel1">Mundo VRChat &mdash; Estilo Evangelion</div>
         </div>
@@ -1457,6 +1492,7 @@ body:not(.nav-sticky) .tab-nav-actions {
       <button class="map-dot" onclick="goMap(9)"></button>
       <button class="map-dot" onclick="goMap(10)"></button>
       <button class="map-dot" onclick="goMap(11)"></button>
+      <button class="map-dot" onclick="goMap(12)"></button>
     </div>
   </div>
 </div>
@@ -1730,7 +1766,7 @@ window.toggleSection = function(sectionId, btnId, txtId, chevId) {
   document.getElementById('img-wip8').src      = 'https://cdna.artstation.com/p/assets/images/images/097/343/498/large/hoviarts-6.jpg?1773885222';
 
   var avatarIdx = 0;
-  var avatarTotal = 2;
+  var avatarTotal = document.getElementById("avatarTrack").children.length;
   function updateAvatar() {
     document.getElementById('avatarTrack').style.transform = 'translateX(-' + (avatarIdx * 100) + '%)';
     document.querySelectorAll('#avatarDots .pair-dot').forEach(function(d,i){ d.classList.toggle('active', i===avatarIdx); });
@@ -1740,7 +1776,7 @@ window.toggleSection = function(sectionId, btnId, txtId, chevId) {
 
   /* MAP CAROUSEL */
   var mapIdx = 0;
-  var mapTotal = 12;
+  var mapTotal = document.getElementById("mapTrack").children.length;
   function updateMap() {
     document.getElementById('mapTrack').style.transform = 'translateX(-' + (mapIdx * 100) + '%)';
     document.querySelectorAll('#mapDots .map-dot').forEach(function(d,i){ d.classList.toggle('active', i===mapIdx); });
@@ -3060,5 +3096,33 @@ document.addEventListener('keydown', e => {
   </button>
 </div>
 
+<dialog id="portfolioZoom" aria-labelledby="zoomTitle">
+  <button type="button" aria-label="Cerrar / Close">×</button>
+  <img alt="">
+  <p id="zoomTitle"></p>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('portfolioZoom');
+  dialog.onclick = () => dialog.close();
+  document.querySelectorAll('.portfolio-view').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role','button');
+    img.setAttribute('aria-haspopup','dialog');
+    img.onclick = () => {
+      const caption = window.currentLang === 'en' && img.dataset.alt || img.alt;
+      dialog.querySelector('img').src = img.src;
+      dialog.querySelector('p').textContent = caption;
+      dialog.showModal();
+    };
+    img.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        img.click();
+      }
+    };
+  });
+})();
+</script>
 </body>
 </html>
