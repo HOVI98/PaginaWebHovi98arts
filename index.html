@@ -140,7 +140,7 @@ body::after {
 .price-label { font-family:'Cinzel',serif; font-size:clamp(8px,1vw,9px); letter-spacing:1.5px; text-transform:uppercase; color:var(--cream-muted); display:block; margin-bottom:2px; }
 .price-open { font-family:'Cinzel',serif; font-size:clamp(17px,2.8vw,22px); font-weight:700; color:var(--gold-light); line-height:1; }
 .price-open small { font-size:0.5em; color:var(--cream-muted); }
-.price-reg { font-size:clamp(10px,1.2vw,11px); color:var(--cream-muted); text-decoration:line-through; }
+.price-reg { font-size:clamp(10px,1.2vw,11px); color:var(--cream-muted); font-weight:700; }
 .price-right { text-align:right; }
 .card-hint { text-align:center; margin-top:8px; font-family:'Cinzel',serif; font-size:clamp(8px,1vw,9px); letter-spacing:1.5px; text-transform:uppercase; color:var(--crimson-glow); opacity:0; transition:opacity .3s ease; display:flex; align-items:center; justify-content:center; gap:5px; }
 .pkg-card:hover .card-hint { opacity:0.75; }
@@ -955,7 +955,7 @@ body:not(.nav-sticky) .tab-nav-actions {
     <p class="sec-label" id="avLabel">✦ Avatares VTuber (VRChat, VRM, etc...)</p>
     <h2 class="sec-title" id="avTitle">Paquetes de Avatar</h2>
     <p class="sec-desc" id="avDesc">Impacto visual que se nota desde el primer segundo. Elige tu nivel de entrada y crece desde ahí.</p>
-    <div class="slots-notice" id="slotsNotice">🔴 <strong>Slots limitados disponibles</strong> — actualmente con pocos lugares abiertos. Los precios de apertura aplican solo mientras duran.</div>
+    <div class="slots-notice" id="slotsNotice">✦ <strong>Tarifas de lanzamiento</strong> para los primeros cinco clientes.</div>
     <div class="pkg-grid">
 
 
@@ -974,14 +974,15 @@ body:not(.nav-sticky) .tab-nav-actions {
           <li id="starterLi3"><span>Entrega lista en <strong>VRChat</strong></span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="starterLabel1">Precio apertura</div><div class="price-open">$130 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="starterLabel2">Precio regular</div><div class="price-reg">$180 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Starter', '$130', 'Avatares')">+</button>
+          <div><div class="price-label" id="starterLabel1">Lanzamiento</div><div class="price-open">$69 <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="starterLabel2">Plazo estimado</div><div class="price-reg" data-es="2–5 días" data-en="2–5 days">2–5 días</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="starterHint">✦ Clic para ver desglose completo</div>
       </div>
 
-      <div class="pkg-card" data-pkg="debut" onclick="openModal('debut')">
+      <div class="pkg-card feat" data-pkg="debut" onclick="openModal('debut')">
+        <span class="tier-badge red" id="debutBadge">✦ Recomendado</span>
         <div class="card-head">
           <span class="card-icon">⭐</span>
           <div class="card-head-text">
@@ -992,19 +993,18 @@ body:not(.nav-sticky) .tab-nav-actions {
         <div class="card-div"></div>
         <ul class="inc">
           <li id="debutLi1"><span>Personalización <strong>Estándar</strong> + cabello y elementos corporales</span></li>
-          <li id="debutLi2"><span><strong>1 outfit complejo</strong> con PhysBones incluidos</span></li>
+          <li id="debutLi2"><span>1 outfit adaptado y <strong>1 accesorio con PhysBones</strong></span></li>
           <li id="debutLi3"><span>Menú de expresiones + entrega en <strong>VRChat</strong></span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="debutLabel1">Precio apertura</div><div class="price-open">$480 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="debutLabel2">Precio regular</div><div class="price-reg">$654 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Debut', '$480', 'Avatares')">+</button>
+          <div><div class="price-label" id="debutLabel1">Lanzamiento</div><div class="price-open">$249 <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="debutLabel2">Plazo estimado</div><div class="price-reg" data-es="1–3 semanas" data-en="1–3 weeks">1–3 semanas</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="debutHint">✦ Clic para ver desglose completo</div>
       </div>
 
-      <div class="pkg-card feat" data-pkg="signature" onclick="openModal('signature')">
-        <span class="tier-badge red" id="signatureBadge">✦ Recomendado</span>
+      <div class="pkg-card" data-pkg="signature" onclick="openModal('signature')">
         <div class="card-head">
           <span class="card-icon">🌟</span>
           <div class="card-head-text">
@@ -1019,9 +1019,9 @@ body:not(.nav-sticky) .tab-nav-actions {
           <li id="signatureLi3"><span>Menú ilustrado + VRM + <strong>icono 2D chibi</strong></span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="signatureLabel1">Precio apertura</div><div class="price-open">$880 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="signatureLabel2">Precio regular</div><div class="price-reg">$1,394 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Signature', '$880', 'Avatares')">+</button>
+          <div><div class="price-label" id="signatureLabel1">Lanzamiento</div><div class="price-open">$449 <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="signatureLabel2">Plazo estimado</div><div class="price-reg" data-es="3–5 semanas" data-en="3–5 weeks">3–5 semanas</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="signatureHint">✦ Clic para ver desglose completo</div>
       </div>
@@ -1037,14 +1037,14 @@ body:not(.nav-sticky) .tab-nav-actions {
         </div>
         <div class="card-div"></div>
         <ul class="inc">
-          <li id="prestigeLi1"><span><strong>3 outfits</strong> + 3 assets complejos con PhysBones</span></li>
+          <li id="prestigeLi1"><span><strong>3 outfits</strong> y 3 accesorios con PhysBones, uno de alta complejidad</span></li>
           <li id="prestigeLi2"><span>VRM + icono 2D + menú ilustrado + <strong>slot prioritario</strong></span></li>
           <li id="prestigeLi3"><span>Máximo detalle — tu lore, tu branding, tu identidad</span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="prestigeLabel1">Precio apertura</div><div class="price-open">$1,280 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="prestigeLabel2">Precio regular</div><div class="price-reg">$1,813 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Prestige', '$1,280', 'Avatares')">+</button>
+          <div><div class="price-label" id="prestigeLabel1">Lanzamiento</div><div class="price-open">$699+ <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="prestigeLabel2">Plazo estimado</div><div class="price-reg" data-es="4–8 semanas" data-en="4–8 weeks">4–8 semanas</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="prestigeHint">✦ Clic para ver desglose completo</div>
       </div>
@@ -1063,62 +1063,60 @@ body:not(.nav-sticky) .tab-nav-actions {
 <div id="preciosAv" style="max-height:0; overflow:hidden; transition:max-height .9s cubic-bezier(.16,1,.3,1);">
   <div class="prices-inner">
     <div class="wrap">
-      <div class="price-note" id="avPriceNote">
-        <strong>✦ Slots de apertura activos — plazas limitadas.</strong> Precios de entrada disponibles mientras queden slots disponibles. Una vez agotados se aplican precios regulares. Todos los precios en <strong>USD</strong>. Reserva tu slot con 50% de anticipo.
-      </div>
+      <div class="price-note" id="avPriceNote"><strong>Tarifas de lanzamiento en USD · 50% de anticipo.</strong> Las licencias de terceros se cotizan aparte. Los paquetes adaptan bases y prendas existentes. El modelado desde cero se cotiza por separado.</div>
       <div class="price-block">
         <p class="price-block-title" id="avTbl1Title">Personalización de Avatar — Base existente</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="avTbl1H1">Nivel</th><th id="avTbl1H2">Incluye</th><th id="avTbl1H3">Regular</th><th id="avTbl1H4">Apertura</th></tr></thead>
+          <thead><tr><th id="avTbl1H1">Nivel</th><th id="avTbl1H2">Incluye</th><th id="avTbl1H4">USD</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl1R1C1">Starter</td><td id="avTbl1R1C2">Retexturizado simple, cambio de colores, ajustes básicos</td><td class="p-reg">$105–$145</td><td class="p-open">$80–$110</td></tr>
-            <tr><td id="avTbl1R2C1">Básico</td><td id="avTbl1R2C2">Edición ligera en Blender, texturas custom, cabello básico</td><td class="p-reg">$145–$200</td><td class="p-open">$110–$150</td></tr>
-            <tr><td id="avTbl1R3C1">Estándar</td><td id="avTbl1R3C2">Edición completa de cuerpo, texturas custom, cabello, elementos corporales</td><td class="p-reg">$250–$330</td><td class="p-open">$190–$250</td></tr>
-            <tr><td id="avTbl1R4C1">Avanzado</td><td id="avTbl1R4C2">Todo lo anterior + blendshapes faciales + elementos complejos</td><td class="p-reg">$360–$470</td><td class="p-open">$280–$370</td></tr>
-            <tr><td id="avTbl1R5C1">Desde cero</td><td id="avTbl1R5C2">Modelado completo sin base</td><td class="p-reg">$1,200–$2,500</td><td class="p-open">No aplica</td></tr>
+            <tr><td id="avTbl1R1C1">Starter</td><td id="avTbl1R1C2">Retexturizado simple, cambio de colores, ajustes básicos</td><td class="p-open">$25–$45</td></tr>
+            <tr><td id="avTbl1R2C1">Básico</td><td id="avTbl1R2C2">Edición ligera en Blender, texturas custom, cabello básico</td><td class="p-open">$50–$80</td></tr>
+            <tr><td id="avTbl1R3C1">Estándar</td><td id="avTbl1R3C2">Edición completa de cuerpo, texturas custom, cabello, elementos corporales</td><td class="p-open">$100–$160</td></tr>
+            <tr><td id="avTbl1R4C1">Avanzado</td><td id="avTbl1R4C2">Todo lo anterior + blendshapes faciales + elementos complejos</td><td class="p-open">$180–$280</td></tr>
+            <tr><td id="avTbl1R5C1">Desde cero</td><td id="avTbl1R5C2">Modelado completo sin base</td><td class="p-open">$750–$1,500+</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="price-block">
         <p class="price-block-title" id="avTbl2Title">Ropa y Outfits</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="avTbl2H1">Nivel</th><th id="avTbl2H2">Incluye</th><th id="avTbl2H3">Regular</th><th id="avTbl2H4">Apertura</th></tr></thead>
+          <thead><tr><th id="avTbl2H1">Nivel</th><th id="avTbl2H2">Incluye</th><th id="avTbl2H4">USD</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl2R1C1">Simple</td><td id="avTbl2R1C2">Ajustes menores de prenda ya existente, texturas y materiales</td><td class="p-reg">$90–$130</td><td class="p-open">$70–$100</td></tr>
-            <tr><td id="avTbl2R2C1">Estándar</td><td id="avTbl2R2C2">Edición de la malla de la prenda para alcanzar la estética deseada + texturas y materiales</td><td class="p-reg">$150–$210</td><td class="p-open">$115–$160</td></tr>
-            <tr><td id="avTbl2R3C1">Complejo</td><td id="avTbl2R3C2">Outfit completo, múltiples piezas, edición profunda de forma y materiales</td><td class="p-reg">$215–$280</td><td class="p-open">$165–$215</td></tr>
-            <tr><td id="avTbl2R4C1">Desde cero / pieza</td><td id="avTbl2R4C2">Prenda modelada sin base</td><td class="p-reg">+$100–$250</td><td class="p-open">Cotización</td></tr>
+            <tr><td id="avTbl2R1C1">Simple</td><td id="avTbl2R1C2">Ajustes menores de prenda ya existente, texturas y materiales</td><td class="p-open">$15–$30</td></tr>
+            <tr><td id="avTbl2R2C1">Estándar</td><td id="avTbl2R2C2">Edición de la malla de la prenda para alcanzar la estética deseada + texturas y materiales</td><td class="p-open">$35–$65</td></tr>
+            <tr><td id="avTbl2R3C1">Complejo</td><td id="avTbl2R3C2">Outfit completo, múltiples piezas, edición profunda de forma y materiales</td><td class="p-open">$75–$130</td></tr>
+            <tr><td id="avTbl2R4C1">Desde cero / pieza</td><td id="avTbl2R4C2">Prenda modelada sin base</td><td class="p-open">$80–$200+</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="price-block">
         <p class="price-block-title" id="avTbl3Title">Assets del Personaje</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="avTbl3H1">Tipo</th><th id="avTbl3H2">Ejemplos</th><th id="avTbl3H3">Regular</th><th id="avTbl3H4">Apertura</th></tr></thead>
+          <thead><tr><th id="avTbl3H1">Tipo</th><th id="avTbl3H2">Ejemplos</th><th id="avTbl3H4">USD</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl3R1C1">Simple</td><td id="avTbl3R1C2">Accesorio pequeño, objeto estático</td><td class="p-reg">$70–$105</td><td class="p-open">$55–$80</td></tr>
-            <tr><td id="avTbl3R2C1">Medio</td><td id="avTbl3R2C2">Slime, arma, criatura, accesorio elaborado</td><td class="p-reg">$120–$195</td><td class="p-open">$90–$150</td></tr>
-            <tr><td id="avTbl3R3C1">Complejo</td><td id="avTbl3R3C2">Asset con múltiples partes o animación</td><td class="p-reg">$210–$325</td><td class="p-open">$160–$250</td></tr>
+            <tr><td id="avTbl3R1C1">Simple</td><td id="avTbl3R1C2">Accesorio pequeño, objeto estático</td><td class="p-open">$15–$30</td></tr>
+            <tr><td id="avTbl3R2C1">Medio</td><td id="avTbl3R2C2">Slime, arma, criatura, accesorio elaborado</td><td class="p-open">$35–$70</td></tr>
+            <tr><td id="avTbl3R3C1">Complejo</td><td id="avTbl3R3C2">Asset con múltiples partes o animación</td><td class="p-open">$80–$160+</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="price-block">
         <p class="price-block-title" id="avTbl4Title">Huesos y Physics — PhysBones VRChat</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="avTbl4H1">Tipo</th><th id="avTbl4H2">Regular</th><th id="avTbl4H3">Apertura</th></tr></thead>
+          <thead><tr><th id="avTbl4H1">Tipo</th><th id="avTbl4H3">USD</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl4R1C1">Asset simple — cola, accesorio</td><td class="p-reg">$60–$90</td><td class="p-open">$45–$70</td></tr>
-            <tr><td id="avTbl4R2C1">Asset complejo — alas, slime, múltiples puntos</td><td class="p-reg">$90–$145</td><td class="p-open">$70–$110</td></tr>
+            <tr><td id="avTbl4R1C1">Asset simple — cola, accesorio</td><td class="p-open">$10–$20</td></tr>
+            <tr><td id="avTbl4R2C1">Asset complejo — alas, slime, múltiples puntos</td><td class="p-open">$25–$50</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="price-block">
         <p class="price-block-title" id="avTbl5Title">Menú de Expresiones e Iconos</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="avTbl5H1">Tipo</th><th id="avTbl5H2">Regular</th><th id="avTbl5H3">Apertura</th></tr></thead>
+          <thead><tr><th id="avTbl5H1">Tipo</th><th id="avTbl5H3">USD</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl5R1C1">Menú básico</td><td class="p-reg">$70–$105</td><td class="p-open">$55–$80</td></tr>
-            <tr><td id="avTbl5R2C1">Menú completo con iconos ilustrados personalizados</td><td class="p-reg">$125–$195</td><td class="p-open">$95–$150</td></tr>
+            <tr><td id="avTbl5R1C1">Menú básico</td><td class="p-open">$10–$25</td></tr>
+            <tr><td id="avTbl5R2C1">Menú completo con iconos ilustrados personalizados</td><td class="p-open">$45–$90</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -1127,9 +1125,9 @@ body:not(.nav-sticky) .tab-nav-actions {
         <div class="tbl-wrap"><table>
           <thead><tr><th id="avTbl6H1">Formato</th><th id="avTbl6H2">Costo adicional</th></tr></thead>
           <tbody>
-            <tr><td id="avTbl6R1C1">VRM — VSeeFace, Resonite, etc.</td><td class="p-open">+$65–$100</td></tr>
-            <tr><td id="avTbl6R2C1">FBX / archivos sueltos</td><td class="p-open">+$30–$50</td></tr>
-            <tr><td id="avTbl6R3C1">Otros formatos</td><td class="p-open">Cotización</td></tr>
+            <tr><td id="avTbl6R1C1">VRM — VSeeFace, Resonite, etc.</td><td class="p-open">$35–$65</td></tr>
+            <tr><td id="avTbl6R2C1">FBX / archivos sueltos</td><td class="p-open">$15–$30</td></tr>
+            <tr><td id="avTbl6R3C1">Otros formatos</td><td class="p-open" data-es="Cotización" data-en="By quote">Cotización</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -1273,13 +1271,13 @@ body:not(.nav-sticky) .tab-nav-actions {
         <div class="card-div"></div>
         <ul class="inc">
           <li id="hideoutLi1"><span>Mundo tipo <strong>sala o habitación</strong> con tu estilo</span></li>
-          <li id="hideoutLi2"><span>5 props + espejo + pedestal de avatar</span></li>
+          <li id="hideoutLi2"><span>5 decoraciones existentes, espejo y pedestal</span></li>
           <li id="hideoutLi3"><span>Iluminación personalizada + subida incluida</span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="hideoutLabel1">Precio apertura</div><div class="price-open">$310 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="hideoutLabel2">Precio regular</div><div class="price-reg">$472 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Hideout', '$310', 'Mundos')">+</button>
+          <div><div class="price-label" id="hideoutLabel1">Lanzamiento</div><div class="price-open">$149 <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="hideoutLabel2">Plazo estimado</div><div class="price-reg" data-es="1–2 semanas" data-en="1–2 weeks">1–2 semanas</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="hideoutHint">✦ Clic para ver desglose completo</div>
       </div>
@@ -1296,13 +1294,13 @@ body:not(.nav-sticky) .tab-nav-actions {
         <div class="card-div"></div>
         <ul class="inc">
           <li id="studioLi1"><span><strong>2 zonas</strong> — escenario + lounge para tu comunidad</span></li>
-          <li id="studioLi2"><span><strong>Video player</strong> + audio + 10 props personalizados</span></li>
+          <li id="studioLi2"><span>Video, audio y <strong>10 decoraciones sencillas</strong></span></li>
           <li id="studioLi3"><span>Iluminación mood + subida incluida</span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="studioLabel1">Precio apertura</div><div class="price-open">$540 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="studioLabel2">Precio regular</div><div class="price-reg">$787 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Studio', '$540', 'Mundos')">+</button>
+          <div><div class="price-label" id="studioLabel1">Lanzamiento</div><div class="price-open">$349 <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="studioLabel2">Plazo estimado</div><div class="price-reg" data-es="2–4 semanas" data-en="2–4 weeks">2–4 semanas</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="studioHint">✦ Clic para ver desglose completo</div>
       </div>
@@ -1323,9 +1321,9 @@ body:not(.nav-sticky) .tab-nav-actions {
           <li id="landmarkLi3"><span>Iluminación bakeada + slot prioritario</span></li>
         </ul>
         <div class="card-price">
-          <div><div class="price-label" id="landmarkLabel1">Precio apertura</div><div class="price-open" style="font-size:clamp(16px,3vw,22px)">$820–$1,150 <small>USD</small></div></div>
-          <div class="price-right"><div class="price-label" id="landmarkLabel2">Precio regular</div><div class="price-reg">$1,217–$1,732 USD</div></div>
-          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this, 'Landmark', '$820–$1,150', 'Mundos')">+</button>
+          <div><div class="price-label" id="landmarkLabel1">Lanzamiento</div><div class="price-open" style="font-size:clamp(16px,3vw,22px)">$749–$1,500+ <small>USD</small></div></div>
+          <div class="price-right"><div class="price-label" id="landmarkLabel2">Plazo estimado</div><div class="price-reg" data-es="1–3 meses" data-en="1–3 months">1–3 meses</div></div>
+          <button class="card-add-btn" onclick="event.stopPropagation(); cardCartAdd(this)">+</button>
         </div>
         <div class="card-hint" id="landmarkHint">✦ Clic para ver desglose completo</div>
       </div>
@@ -1344,31 +1342,29 @@ body:not(.nav-sticky) .tab-nav-actions {
 <div id="preciosMun" style="max-height:0; overflow:hidden; transition:max-height .9s cubic-bezier(.16,1,.3,1);">
   <div class="prices-inner">
     <div class="wrap">
-      <div class="price-note" id="munPriceNote">
-        <strong>✦ Slots de apertura activos — plazas limitadas.</strong> Precios de entrada disponibles mientras queden slots disponibles. Una vez agotados se aplican precios regulares. Todos los precios en <strong>USD</strong>. Reserva tu slot con 50% de anticipo.
-      </div>
+      <div class="price-note" id="munPriceNote"><strong>Tarifas de lanzamiento en USD · 50% de anticipo.</strong> Las licencias de terceros se cotizan aparte. Acordamos el número de zonas, los objetos y las interacciones antes de reservar.</div>
       <div class="price-block">
         <p class="price-block-title" id="munTbl1Title">Mundos VRChat — Servicios Individuales</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="munTbl1H1">Nivel</th><th id="munTbl1H2">Incluye</th><th id="munTbl1H3">Regular</th><th id="munTbl1H4">Apertura</th></tr></thead>
+          <thead><tr><th id="munTbl1H1">Nivel</th><th id="munTbl1H2">Incluye</th><th id="munTbl1H4">USD</th></tr></thead>
           <tbody>
-            <tr><td id="munTbl1R1C1">Simple</td><td id="munTbl1R1C2">Espacio único, assets existentes, iluminación básica</td><td class="p-reg">$270–$420</td><td class="p-open">$230–$340</td></tr>
-            <tr><td id="munTbl1R2C1">Medio</td><td id="munTbl1R2C2">Varios espacios, assets mixtos, interactividad básica</td><td class="p-reg">$385–$650</td><td class="p-open">$295–$495</td></tr>
-            <tr><td id="munTbl1R3C1">Complejo</td><td id="munTbl1R3C2">Mundo grande, assets propios, sistemas Udon — según complejidad</td><td class="p-reg">$700–$1,500</td><td class="p-open">$530–$1,110</td></tr>
+            <tr><td id="munTbl1R1C1">Simple</td><td id="munTbl1R1C2">Espacio único, assets existentes, iluminación básica</td><td class="p-open">$100–$180</td></tr>
+            <tr><td id="munTbl1R2C1">Medio</td><td id="munTbl1R2C2">Varios espacios, assets mixtos, interactividad básica</td><td class="p-open">$250–$450</td></tr>
+            <tr><td id="munTbl1R3C1">Complejo</td><td id="munTbl1R3C2">Mundo grande, assets propios, sistemas Udon — según complejidad</td><td class="p-open">$600–$1,500+</td></tr>
           </tbody>
         </table></div>
       </div>
       <div class="price-block">
         <p class="price-block-title" id="munTbl2Title">Add-ons para Mundos</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th id="munTbl2H1">Elemento</th><th id="munTbl2H2">Regular</th><th id="munTbl2H3">Apertura</th></tr></thead>
+          <thead><tr><th id="munTbl2H1">Elemento</th><th id="munTbl2H3">USD</th></tr></thead>
           <tbody>
-            <tr><td id="munTbl2R1C1">Compatibilidad Quest</td><td class="p-reg">+$105–$210</td><td class="p-open">+$80–$160</td></tr>
-            <tr><td id="munTbl2R2C1">Props / assets personalizados (por pieza)</td><td class="p-reg">$55–$175</td><td class="p-open">$40–$135</td></tr>
-            <tr><td id="munTbl2R3C1">Video player (Pro TV)</td><td class="p-reg">+$60–$100</td><td class="p-open">+$45–$75</td></tr>
-            <tr><td id="munTbl2R4C1">Sistema de audio / AudioLink</td><td class="p-reg">+$60–$120</td><td class="p-open">+$45–$90</td></tr>
-            <tr><td id="munTbl2R5C1">Espejos, portales, pedestales</td><td class="p-reg">+$35–$65 c/u</td><td class="p-open">+$25–$50 c/u</td></tr>
-            <tr><td id="munTbl2R6C1">Iluminación bakeada</td><td class="p-reg">+$80–$150</td><td class="p-open">+$60–$115</td></tr>
+            <tr><td id="munTbl2R1C1">Compatibilidad Quest</td><td class="p-open">$60–$150+</td></tr>
+            <tr><td id="munTbl2R2C1">Props / assets personalizados (por pieza)</td><td class="p-open">$15–$80</td></tr>
+            <tr><td id="munTbl2R3C1">Video player (Pro TV)</td><td class="p-open">$15–$35</td></tr>
+            <tr><td id="munTbl2R4C1">Sistema de audio / AudioLink</td><td class="p-open">$20–$50</td></tr>
+            <tr><td id="munTbl2R5C1">Espejos, portales, pedestales</td><td class="p-open">$5–$15</td></tr>
+            <tr><td id="munTbl2R6C1">Iluminación bakeada</td><td class="p-open">$35–$100</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -1482,9 +1478,27 @@ body:not(.nav-sticky) .tab-nav-actions {
 <div id="preciosExt" style="max-height:0; overflow:hidden; transition:max-height .9s cubic-bezier(.16,1,.3,1);">
   <div class="prices-inner">
     <div class="wrap">
-      <div class="price-note" id="extNote">
-        Aquí irán próximamente servicios adicionales no relacionados con avatares ni mundos. <strong>Próximamente.</strong>
-      </div>
+      <div class="price-block"><p class="price-block-title">Extras</p><div class="tbl-wrap"><table><thead><tr><th data-es="Servicio" data-en="Service">Servicio</th><th>USD</th></tr></thead><tbody>
+        <tr><td data-es="Subida de avatar" data-en="Avatar upload">Subida de avatar</td><td class="p-open">$10–$15</td></tr>
+        <tr><td data-es="Reparación de avatar en Unity" data-en="Unity avatar repair">Reparación de avatar en Unity</td><td class="p-open">$15–$40</td></tr>
+        <tr><td data-es="Instalación de GoGo Loco" data-en="GoGo Loco setup">Instalación de GoGo Loco</td><td class="p-open">$10–$20</td></tr>
+        <tr><td data-es="Instalación de outfit compatible" data-en="Compatible outfit setup">Instalación de outfit compatible</td><td class="p-open">$15–$25</td></tr>
+        <tr><td data-es="Optimización de avatar para PC" data-en="PC avatar optimization">Optimización de avatar para PC</td><td class="p-open">$30–$70</td></tr>
+        <tr><td data-es="Conversión de avatar a Quest" data-en="Quest avatar conversion">Conversión de avatar a Quest</td><td class="p-open">$50–$100+</td></tr>
+        <tr><td data-es="Configuración de shaders" data-en="Shader setup">Configuración de shaders</td><td class="p-open">$15–$35</td></tr>
+        <tr><td data-es="Toggle individual" data-en="Single toggle">Toggle individual</td><td class="p-open">$5–$10</td></tr>
+        <tr><td data-es="Configuración de seguimiento facial compatible" data-en="Compatible face tracking setup">Configuración de seguimiento facial compatible</td><td class="p-open">$40–$80</td></tr>
+        <tr><td data-es="Blendshapes para seguimiento facial" data-en="Face tracking blendshapes">Blendshapes para seguimiento facial</td><td class="p-open">$100–$200+</td></tr>
+        <tr><td data-es="Render promocional" data-en="Promotional render">Render promocional</td><td class="p-open">$15–$35</td></tr>
+        <tr><td data-es="Icono chibi" data-en="Chibi icon">Icono chibi</td><td class="p-open">$35–$55</td></tr>
+        <tr><td data-es="Optimización de mundo existente" data-en="World optimization">Optimización de mundo existente</td><td class="p-open">$50–$200+</td></tr>
+        <tr><td data-es="Reparación de proyecto Unity" data-en="Unity project repair">Reparación de proyecto Unity</td><td class="p-open">$20–$60</td></tr>
+        <tr><td data-es="Programación Udon sencilla" data-en="Simple Udon scripting">Programación Udon sencilla</td><td class="p-open">$25–$60</td></tr>
+        <tr><td data-es="Programación Udon avanzada" data-en="Advanced Udon scripting">Programación Udon avanzada</td><td class="p-open">$80–$300+</td></tr>
+        <tr><td data-es="Instalación de prefabs" data-en="Prefab setup">Instalación de prefabs</td><td class="p-open">$10–$30</td></tr>
+        <tr><td data-es="Conversión o actualización de mundo" data-en="World conversion or update">Conversión o actualización de mundo</td><td class="p-open">$40–$150+</td></tr>
+      </tbody></table></div></div>
+      <div class="price-note" id="extNote">Elige servicios con el botón <strong>+</strong> para armar tu cotización. Evita duplicar los que ya incluye tu paquete.</div>
     </div>
   </div>
 </div>
@@ -1504,7 +1518,7 @@ body:not(.nav-sticky) .tab-nav-actions {
       <div class="cond-card">
         <span class="cond-icon">✏️</span>
         <h3 class="cond-title" id="condCard2Title">Revisiones</h3>
-        <p class="cond-text" id="condCard2Text">Hasta <strong>3 revisiones por etapa</strong> de aprobación. Elementos ya aprobados no se rehacen sin costo adicional. Cambios fuera de lo acordado se cotizan aparte.</p>
+        <p class="cond-text" id="condCard2Text">Incluyo una ronda de cambios en Starter y Hideout, dos en Debut y Studio, y tres en Signature, Prestige y Landmark. Rondas adicionales desde $15 USD. Cotizo por separado los cambios de alcance.</p>
       </div>
       <div class="cond-card">
         <span class="cond-icon">📋</span>
@@ -1534,7 +1548,7 @@ body:not(.nav-sticky) .tab-nav-actions {
       <div class="cond-card">
         <span class="cond-icon">⏳</span>
         <h3 class="cond-title" id="condCard9Title">Tiempos de Entrega</h3>
-        <p class="cond-text" id="condCard9Text">El tiempo de desarrollo varía según la complejidad del proyecto. El margen estimado es de <strong>2 semanas a 6 meses</strong> a partir de la confirmación del pago inicial. Se informará al cliente de los avances en cada etapa.</p>
+        <p class="cond-text" id="condCard9Text">Los plazos de cada paquete son estimados. Antes de reservar acordamos el calendario. El trabajo comienza con el anticipo y las referencias completas.</p>
       </div>
       <div class="cond-card">
         <span class="cond-icon">✅</span>
@@ -1841,16 +1855,15 @@ const pkgData = {
   starter: {
     icon: '✨', name: 'Starter', tag: '"Tu primera identidad 3D" — Avatar VRChat',
     rows: [
-      { name: 'Personalización de avatar <strong>Starter</strong> — retexturizado y ajustes básicos', price: '$95' },
-      { name: '<strong>1 outfit simple</strong> — ajustes y materiales', price: '$85' },
+      { name: 'Personalización de avatar <strong>Starter</strong> — retexturizado y ajustes básicos', price: '$45' },
+      { name: '<strong>1 outfit simple</strong> — ajustes y materiales', price: '$30' },
       { name: 'Subida y setup en <strong>VRChat</strong>', price: 'incl.' },
     ],
-    sum: '~$180', open: '$130', saving: '~$50',
     en: {
       tag: '"Your first 3D identity" — VRChat Avatar',
       rows: [
-        { name: '<strong>Starter</strong> avatar customization — retexturing and basic adjustments', price: '$95' },
-        { name: '<strong>1 simple outfit</strong> — adjustments and materials', price: '$85' },
+        { name: '<strong>Starter</strong> avatar customization — retexturing and basic adjustments', price: '$45' },
+        { name: '<strong>1 simple outfit</strong> — adjustments and materials', price: '$30' },
         { name: 'Upload and setup in <strong>VRChat</strong>', price: 'incl.' },
       ]
     }
@@ -1858,22 +1871,21 @@ const pkgData = {
   debut: {
     icon: '⭐', name: 'Debut', tag: '"Marca tu debut con estilo" — Avatar VRChat',
     rows: [
-      { name: 'Personalización de avatar <strong>Estándar</strong>', price: '$220' },
-      { name: '<strong>1 outfit complejo</strong> — edición profunda de forma y materiales', price: '$190' },
-      { name: '<strong>1 asset</strong> del personaje nivel medio', price: '$120' },
-      { name: '<strong>PhysBones</strong> para el asset', price: '$57' },
-      { name: 'Menú básico de expresiones', price: '$67' },
+      { name: 'Personalización de avatar <strong>Estándar</strong>', price: '$130' },
+      { name: '<strong>1 outfit complejo</strong> — edición profunda de forma y materiales', price: '$100' },
+      { name: '<strong>1 asset</strong> del personaje nivel medio', price: '$50' },
+      { name: '<strong>PhysBones</strong> para el asset', price: '$15' },
+      { name: 'Menú básico de expresiones', price: '$20' },
       { name: 'Subida y setup en <strong>VRChat</strong>', price: 'incl.' },
     ],
-    sum: '~$654', open: '$480', saving: '~$174',
     en: {
       tag: '"Make your debut in style" — VRChat Avatar',
       rows: [
-        { name: '<strong>Standard</strong> avatar customization', price: '$220' },
-        { name: '<strong>1 complex outfit</strong> — deep shape and material editing', price: '$190' },
-        { name: '<strong>1 character asset</strong> mid-level', price: '$120' },
-        { name: '<strong>PhysBones</strong> for the asset', price: '$57' },
-        { name: 'Basic expressions menu', price: '$67' },
+        { name: '<strong>Standard</strong> avatar customization', price: '$130' },
+        { name: '<strong>1 complex outfit</strong> — deep shape and material editing', price: '$100' },
+        { name: '<strong>1 character asset</strong> mid-level', price: '$50' },
+        { name: '<strong>PhysBones</strong> for the asset', price: '$15' },
+        { name: 'Basic expressions menu', price: '$20' },
         { name: 'Upload and setup in <strong>VRChat</strong>', price: 'incl.' },
       ]
     }
@@ -1881,26 +1893,25 @@ const pkgData = {
   signature: {
     icon: '🌟', name: 'Signature', tag: '"Branding completo, impacto real" — Avatar VRChat',
     rows: [
-      { name: 'Personalización de avatar <strong>Avanzado</strong> + blendshapes faciales', price: '$325' },
-      { name: '<strong>2 outfits complejos</strong> — casual y evento/stream', price: '$380' },
-      { name: '<strong>2 assets</strong> del personaje', price: '$240' },
-      { name: '<strong>PhysBones</strong> para ambos assets', price: '$180' },
-      { name: 'Menú completo con <strong>iconos ilustrados</strong>', price: '$122' },
-      { name: '<strong>Conversión VRM</strong> — compatible VSeeFace', price: '$82' },
-      { name: '<strong>1 icono 2D chibi</strong> de tu avatar — para redes y perfil', price: '$65' },
+      { name: 'Personalización de avatar <strong>Avanzado</strong> + blendshapes faciales', price: '$230' },
+      { name: '<strong>2 outfits complejos</strong> — casual y evento/stream', price: '$200' },
+      { name: '<strong>2 assets</strong> del personaje', price: '$100' },
+      { name: '<strong>PhysBones</strong> para ambos assets', price: '$60' },
+      { name: 'Menú completo con <strong>iconos ilustrados</strong>', price: '$65' },
+      { name: '<strong>Conversión VRM</strong> — compatible VSeeFace', price: '$50' },
+      { name: '<strong>1 icono 2D chibi</strong> de tu avatar — para redes y perfil', price: '$45' },
       { name: 'Subida y setup en <strong>VRChat</strong>', price: 'incl.' },
     ],
-    sum: '~$1,394', open: '$880', saving: '~$514',
     en: {
       tag: '"Complete branding, real impact" — VRChat Avatar',
       rows: [
-        { name: '<strong>Advanced</strong> avatar customization + facial blendshapes', price: '$325' },
-        { name: '<strong>2 complex outfits</strong> — casual and event/stream', price: '$380' },
-        { name: '<strong>2 character assets</strong>', price: '$240' },
-        { name: '<strong>PhysBones</strong> for both assets', price: '$180' },
-        { name: 'Full menu with <strong>illustrated icons</strong>', price: '$122' },
-        { name: '<strong>VRM conversion</strong> — VSeeFace compatible', price: '$82' },
-        { name: '<strong>1 2D chibi icon</strong> of your avatar — for socials and profile', price: '$65' },
+        { name: '<strong>Advanced</strong> avatar customization + facial blendshapes', price: '$230' },
+        { name: '<strong>2 complex outfits</strong> — casual and event/stream', price: '$200' },
+        { name: '<strong>2 character assets</strong>', price: '$100' },
+        { name: '<strong>PhysBones</strong> for both assets', price: '$60' },
+        { name: 'Full menu with <strong>illustrated icons</strong>', price: '$65' },
+        { name: '<strong>VRM conversion</strong> — VSeeFace compatible', price: '$50' },
+        { name: '<strong>1 2D chibi icon</strong> of your avatar — for socials and profile', price: '$45' },
         { name: 'Upload and setup in <strong>VRChat</strong>', price: 'incl.' },
       ]
     }
@@ -1908,28 +1919,27 @@ const pkgData = {
   prestige: {
     icon: '👑', name: 'Prestige', tag: '"El estándar de los grandes creadores" — Avatar VRChat',
     rows: [
-      { name: 'Personalización de avatar <strong>Avanzado</strong> — máximo detalle', price: '$325' },
-      { name: '<strong>3 outfits personalizados</strong> — casual, evento y temático', price: '$570' },
-      { name: '<strong>3 assets</strong> del personaje — puede incluir uno complejo', price: '$445' },
-      { name: '<strong>PhysBones</strong> para los 3 assets', price: '$204' },
-      { name: 'Menú completo con <strong>iconos ilustrados</strong>', price: '$122' },
-      { name: '<strong>Conversión VRM</strong> — compatible VSeeFace', price: '$82' },
-      { name: '<strong>1 icono 2D chibi</strong> de tu avatar — para redes y perfil', price: '$65' },
-      { name: '<strong>Acceso prioritario</strong> + revisión extra', price: 'incl.' },
+      { name: 'Personalización de avatar <strong>Avanzado</strong> — máximo detalle', price: '$230' },
+      { name: '<strong>3 outfits personalizados</strong> — casual, evento y temático', price: '$300' },
+      { name: '<strong>3 assets</strong> del personaje — puede incluir uno complejo', price: '$220' },
+      { name: '<strong>PhysBones</strong> para los 3 assets', price: '$90' },
+      { name: 'Menú completo con <strong>iconos ilustrados</strong>', price: '$65' },
+      { name: '<strong>Conversión VRM</strong> — compatible VSeeFace', price: '$50' },
+      { name: '<strong>1 icono 2D chibi</strong> de tu avatar — para redes y perfil', price: '$45' },
+      { name: '<strong>Acceso prioritario</strong>', price: 'incl.' },
       { name: 'Subida y setup en <strong>VRChat</strong>', price: 'incl.' },
     ],
-    sum: '~$1,813', open: '$1,280', saving: '~$533',
     en: {
       tag: '"The standard for top creators" — VRChat Avatar',
       rows: [
-        { name: '<strong>Advanced</strong> avatar customization — maximum detail', price: '$325' },
-        { name: '<strong>3 custom outfits</strong> — casual, event and themed', price: '$570' },
-        { name: '<strong>3 character assets</strong> — may include one complex', price: '$445' },
-        { name: '<strong>PhysBones</strong> for all 3 assets', price: '$204' },
-        { name: 'Full menu with <strong>illustrated icons</strong>', price: '$122' },
-        { name: '<strong>VRM conversion</strong> — VSeeFace compatible', price: '$82' },
-        { name: '<strong>1 2D chibi icon</strong> of your avatar — for socials and profile', price: '$65' },
-        { name: '<strong>Priority access</strong> + extra revision', price: 'incl.' },
+        { name: '<strong>Advanced</strong> avatar customization — maximum detail', price: '$230' },
+        { name: '<strong>3 custom outfits</strong> — casual, event and themed', price: '$300' },
+        { name: '<strong>3 character assets</strong> — may include one complex', price: '$220' },
+        { name: '<strong>PhysBones</strong> for all 3 assets', price: '$90' },
+        { name: 'Full menu with <strong>illustrated icons</strong>', price: '$65' },
+        { name: '<strong>VRM conversion</strong> — VSeeFace compatible', price: '$50' },
+        { name: '<strong>1 2D chibi icon</strong> of your avatar — for socials and profile', price: '$45' },
+        { name: '<strong>Priority access</strong>', price: 'incl.' },
         { name: 'Upload and setup in <strong>VRChat</strong>', price: 'incl.' },
       ]
     }
@@ -1937,19 +1947,18 @@ const pkgData = {
   hideout: {
     icon: '🏠', name: 'Hideout', tag: '"Tu espacio personal" — Mundo VRChat',
     rows: [
-      { name: 'Mundo <strong>simple</strong> — habitación/sala personalizada', price: '$285' },
-      { name: '<strong>5 props decorativos</strong> temáticos', price: '$150' },
-      { name: '<strong>1 espejo</strong> + <strong>1 pedestal de avatar</strong>', price: '$37' },
+      { name: 'Mundo <strong>simple</strong> — habitación/sala personalizada', price: '$140' },
+      { name: '<strong>5 elementos existentes</strong> temáticos', price: '$25' },
+      { name: '<strong>1 espejo</strong> + <strong>1 pedestal de avatar</strong>', price: '$20' },
       { name: 'Iluminación ambiental personalizada', price: 'incl.' },
       { name: 'Subida a tu cuenta de VRChat', price: 'incl.' },
     ],
-    sum: '~$472', open: '$310', saving: '~$162',
     en: {
       tag: '"Your personal space" — VRChat World',
       rows: [
-        { name: '<strong>Simple</strong> world — custom room/lounge', price: '$285' },
-        { name: '<strong>5 decorative themed props</strong>', price: '$150' },
-        { name: '<strong>1 mirror</strong> + <strong>1 avatar pedestal</strong>', price: '$37' },
+        { name: '<strong>Simple</strong> world — custom room/lounge', price: '$140' },
+        { name: '<strong>5 existing decorations</strong>', price: '$25' },
+        { name: '<strong>1 mirror</strong> + <strong>1 avatar pedestal</strong>', price: '$20' },
         { name: 'Custom ambient lighting', price: 'incl.' },
         { name: 'Upload to your VRChat account', price: 'incl.' },
       ]
@@ -1958,23 +1967,22 @@ const pkgData = {
   studio: {
     icon: '🎙️', name: 'Studio', tag: '"Tu escenario de transmisión" — Mundo VRChat',
     rows: [
-      { name: 'Mundo <strong>medio</strong> — escenario + lounge, 2 zonas', price: '$395' },
-      { name: '<strong>10 props personalizados</strong> temáticos', price: '$200' },
-      { name: '<strong>Video player</strong> integrado (Pro TV)', price: '$60' },
-      { name: 'Sistema de <strong>audio básico</strong>', price: '$67' },
-      { name: 'Espejo + <strong>2 pedestales de avatar</strong>', price: '$65' },
+      { name: 'Mundo <strong>medio</strong> — escenario + lounge, 2 zonas', price: '$350' },
+      { name: '<strong>10 elementos sencillos</strong> temáticos', price: '$150' },
+      { name: '<strong>Video player</strong> integrado (Pro TV)', price: '$25' },
+      { name: 'Sistema de <strong>audio básico</strong>', price: '$35' },
+      { name: 'Espejo + <strong>2 pedestales de avatar</strong>', price: '$30' },
       { name: 'Iluminación avanzada con mood personalizado', price: 'incl.' },
       { name: 'Subida a tu cuenta de VRChat', price: 'incl.' },
     ],
-    sum: '~$787', open: '$540', saving: '~$247',
     en: {
       tag: '"Your streaming stage" — VRChat World',
       rows: [
-        { name: '<strong>Medium</strong> world — stage + lounge, 2 zones', price: '$395' },
-        { name: '<strong>10 custom themed props</strong>', price: '$200' },
-        { name: 'Integrated <strong>video player</strong> (Pro TV)', price: '$60' },
-        { name: '<strong>Basic audio</strong> system', price: '$67' },
-        { name: 'Mirror + <strong>2 avatar pedestals</strong>', price: '$65' },
+        { name: '<strong>Medium</strong> world — stage + lounge, 2 zones', price: '$350' },
+        { name: '<strong>10 simple decorations</strong>', price: '$150' },
+        { name: 'Integrated <strong>video player</strong> (Pro TV)', price: '$25' },
+        { name: '<strong>Basic audio</strong> system', price: '$35' },
+        { name: 'Mirror + <strong>2 avatar pedestals</strong>', price: '$30' },
         { name: 'Advanced lighting with custom mood', price: 'incl.' },
         { name: 'Upload to your VRChat account', price: 'incl.' },
       ]
@@ -1983,25 +1991,24 @@ const pkgData = {
   landmark: {
     icon: '🏰', name: 'Landmark', tag: '"Un mundo que te define" — Mundo VRChat',
     rows: [
-      { name: 'Mundo <strong>complejo</strong> — 3+ zonas, según complejidad', price: '$700–$1,100' },
-      { name: '<strong>Assets propios</strong> modelados — según lore/estética', price: '$175–$290' },
-      { name: '<strong>Video player + AudioLink</strong> completo', price: '$135' },
+      { name: 'Mundo <strong>complejo</strong> — 3+ zonas, según complejidad', price: '$600–$1,500' },
+      { name: '<strong>Assets propios</strong> modelados — según lore/estética', price: '$150–$320' },
+      { name: '<strong>Video player + AudioLink</strong> completo', price: '$60' },
       { name: 'Interactividad <strong>Udon</strong> — puertas, botones, efectos', price: 'incl.' },
-      { name: '<strong>Compatibilidad Quest</strong> — optimización adicional', price: '$120' },
-      { name: 'Iluminación <strong>bakeada</strong> de alta calidad', price: '$87' },
+      { name: '<strong>Compatibilidad Quest</strong> — optimización adicional', price: '$100' },
+      { name: 'Iluminación <strong>bakeada</strong> de alta calidad', price: '$65' },
       { name: '<strong>Prioridad en lista de espera</strong>', price: 'incl.' },
       { name: 'Subida a tu cuenta de VRChat', price: 'incl.' },
     ],
-    sum: '~$1,217–$1,732', open: '$820–$1,150', saving: '~$397–$582',
     en: {
       tag: '"A world that defines you" — VRChat World',
       rows: [
-        { name: '<strong>Complex</strong> world — 3+ zones, based on complexity', price: '$700–$1,100' },
-        { name: 'Custom <strong>modeled assets</strong> — based on lore/aesthetic', price: '$175–$290' },
-        { name: 'Full <strong>video player + AudioLink</strong>', price: '$135' },
+        { name: '<strong>Complex</strong> world — 3+ zones, based on complexity', price: '$600–$1,500' },
+        { name: 'Custom <strong>modeled assets</strong> — based on lore/aesthetic', price: '$150–$320' },
+        { name: 'Full <strong>video player + AudioLink</strong>', price: '$60' },
         { name: '<strong>Udon</strong> interactivity — doors, buttons, effects', price: 'incl.' },
-        { name: '<strong>Quest compatibility</strong> — additional optimization', price: '$120' },
-        { name: 'High-quality <strong>baked</strong> lighting', price: '$87' },
+        { name: '<strong>Quest compatibility</strong> — additional optimization', price: '$100' },
+        { name: 'High-quality <strong>baked</strong> lighting', price: '$65' },
         { name: '<strong>Priority waitlist access</strong>', price: 'incl.' },
         { name: 'Upload to your VRChat account', price: 'incl.' },
       ]
@@ -2017,20 +2024,22 @@ window.openModal = function(pkg) {
   document.getElementById('mIcon').textContent = d.icon;
   document.getElementById('mName').textContent = d.name;
   document.getElementById('mTag').textContent  = loc.tag || d.tag;
-  document.getElementById('mSumVal').textContent  = d.sum + ' USD';
-  document.getElementById('mOpenVal').textContent = d.open + ' USD';
-  document.getElementById('modalSectionTitle').textContent = isEN
-    ? 'Breakdown of included services'
-    : 'Desglose de servicios incluidos';
-  document.getElementById('mSumLabel').textContent  = isEN ? 'Sum separately'  : 'Suma por separado';
-  document.getElementById('mOpenLabel').textContent = isEN ? 'Opening price'   : 'Precio apertura';
-  document.getElementById('mLegend').textContent    = isEN
-    ? '✦ Package prices are calculated using the midpoint of each individual service range, so the total may vary slightly based on the actual complexity of your project. The opening price reflects a discount applied while slots are available. All prices in USD.'
-    : '✦ Los precios del paquete se calculan tomando el punto medio de los rangos de cada servicio individual, por lo que el total puede variar ligeramente según la complejidad real de tu proyecto. El precio de apertura refleja un descuento aplicado mientras haya slots disponibles. Todos los precios en USD.';
-  const savingTpl = isEN
-    ? (pkg === 'landmark' ? 'Estimated savings of <span>{s} USD</span> vs hiring separately' : 'Savings of <span>{s} USD</span> vs hiring separately')
-    : (pkg === 'landmark' ? 'Ahorro estimado de <span>{s} USD</span> vs contratar por separado'  : 'Ahorro de <span>{s} USD</span> vs contratar por separado');
-  document.getElementById('mSaving').innerHTML = savingTpl.replace('{s}', d.saving);
+  const card = document.querySelector('[data-pkg="' + pkg + '"]');
+  const price = card.querySelector('.price-open').firstChild.textContent.trim();
+  const estimate = parsePrice(price);
+  const values = d.rows.map(row => parsePrice(row.price)).filter(Boolean);
+  const sum = key => values.reduce((total, item) => total + item[key], 0);
+  const range = (low, high) => fmtMoney(low) + (high === low ? '' : '–' + fmtMoney(high));
+  document.getElementById('mSumVal').textContent = range(sum('min'), sum('max')) + ' USD';
+  document.getElementById('mOpenVal').textContent = price + ' USD';
+  document.getElementById('modalSectionTitle').textContent = isEN ? 'Included services' : 'Servicios incluidos';
+  document.getElementById('mSumLabel').textContent = isEN ? 'Estimated separately' : 'Estimado por separado';
+  document.getElementById('mOpenLabel').textContent = isEN ? 'Launch price' : 'Lanzamiento';
+  document.getElementById('mLegend').textContent = isEN
+    ? 'Individual values are examples for this scope. A + after a price means it may increase with complexity. Third-party licenses are separate.'
+    : 'El desglose muestra valores orientativos para este alcance. El signo + al final indica que el precio puede subir según la complejidad. Licencias de terceros aparte.';
+  document.getElementById('mSaving').textContent = (isEN ? 'Estimated savings for this example · ' : 'Ahorro estimado para este ejemplo · ') +
+    range(sum('min') - estimate.min, sum('max') - estimate.max) + ' USD';
   const rows = (loc.rows || d.rows).map(r =>
     `<div class="modal-row">
       <span class="modal-row-name">${r.name}</span>
@@ -2083,24 +2092,28 @@ function fmtMoney(n) {
 }
 
 function renderCart() {
+  const en = window.currentLang === 'en';
   var body = document.getElementById('cartBody');
   var badge = document.getElementById('cartBadge');
   badge.textContent = cart.length;
 
   if (cart.length === 0) {
-    body.innerHTML = '<p class="cart-empty">Aún no agregaste servicios.<br>Usa los botones <strong>+</strong> en las tablas.</p>';
+    body.innerHTML = en ? '<p class="cart-empty">Use + to add a package or service.</p>' : '<p class="cart-empty">Aún no agregaste servicios.<br>Usa los botones <strong>+</strong> en las tablas.</p>';
     return;
   }
 
   var totalMin = 0, totalMax = 0;
   var rows = cart.map(function(item, idx) {
+    const name = item.source ? item.source.cells[0].textContent : item.name;
+    const section = item.source ? item.source.closest('.price-block').querySelector('.price-block-title').textContent : item.section;
     var p = parsePrice(item.price);
     if (p) { totalMin += p.min; totalMax += p.max; }
     var priceLabel = p
       ? (p.min === p.max ? fmtMoney(p.min) : fmtMoney(p.min) + '–' + fmtMoney(p.max))
       : item.price;
+    if (item.price.endsWith("+")) priceLabel += "+";
     return '<div class="cart-item">' +
-      '<div class="cart-item-name">' + item.name + '<strong>' + item.section + '</strong></div>' +
+      '<div class="cart-item-name">' + name + '<strong>' + section + '</strong></div>' +
       '<span class="cart-item-price">' + priceLabel + '</span>' +
       '<button class="cart-remove" onclick="cartRemove(' + idx + ', event)">✕</button>' +
       '</div>';
@@ -2110,20 +2123,25 @@ function renderCart() {
     ? fmtMoney(totalMin)
     : fmtMoney(totalMin) + '–' + fmtMoney(totalMax);
 
+  if (cart.some(item => item.price.endsWith('+'))) totalStr += '+';
   body.innerHTML =
     '<div class="cart-items">' + rows + '</div>' +
     '<div class="cart-footer">' +
       '<div class="cart-total-row">' +
-        '<span class="cart-total-label">Estimado de apertura</span>' +
+        '<span class="cart-total-label">' + (en ? 'Estimate' : 'Estimado') + '</span>' +
         '<span class="cart-total-range">' + totalStr + ' <small style="font-size:.45em;color:var(--cream-muted)">USD</small></span>' +
       '</div>' +
-      '<p class="cart-total-note">* Los precios son rangos orientativos. El valor final se cotiza según tu proyecto.</p>' +
-      '<button class="cart-screenshot-btn" onclick="screenshotCart(event)">📸 Guardar cotización</button>' +
+      '<p class="cart-total-note">' + (en ? 'Estimated total. A trailing + means complex projects may cost more.' : 'El total es orientativo. Un + al final indica que puede subir según la complejidad.') + '</p>' +
+      '<button class="cart-screenshot-btn" onclick="screenshotCart(event)">' + (en ? '📸 Save estimate' : '📸 Guardar cotización') + '</button>' +
     '</div>';
 }
 
-window.cardCartAdd = function(btn, name, price, section) {
-  cart.push({ name: name, price: price, section: section });
+window.cardCartAdd = function(btn) {
+  const card = btn.closest('[data-pkg]');
+  const name = pkgData[card.dataset.pkg].name;
+  const price = card.querySelector('.price-open').firstChild.textContent.trim();
+  const section = 'HoviArts';
+  cart.push({ name, price, section, source: btn.closest('tr') });
   btn.classList.add('added');
   btn.textContent = '✓';
   setTimeout(function() { btn.textContent = '+'; btn.classList.remove('added'); }, 1200);
@@ -2138,7 +2156,7 @@ window.cartAdd = function(btn) {
   var name = btn.getAttribute('data-name');
   var price = btn.getAttribute('data-price');
   var section = btn.getAttribute('data-section');
-  cart.push({ name: name, price: price, section: section });
+  cart.push({ name, price, section, source: btn.closest('tr') });
   btn.classList.add('added');
   btn.textContent = '✓';
   setTimeout(function() { btn.textContent = '+'; btn.classList.remove('added'); }, 1200);
@@ -2190,7 +2208,7 @@ window.screenshotCart = function(e) {
     link.click();
     btn.textContent = '✓ Descargado';
     setTimeout(function() {
-      btn.textContent = '📸 Guardar cotización';
+      btn.textContent = window.currentLang === 'en' ? '📸 Save estimate' : '📸 Guardar cotización';
       btn.disabled = false;
     }, 2000);
   });
@@ -2262,38 +2280,38 @@ document.addEventListener('keydown', e => {
       avLabel:  '✦ Avatares VTuber (VRChat, VRM, etc...)',
       avTitle:  'Paquetes de Avatar',
       avDesc:   'Impacto visual que se nota desde el primer segundo. Elige tu nivel de entrada y crece desde ahí.',
-      slots:    '🔴 <strong>Slots limitados disponibles</strong> — actualmente con pocos lugares abiertos. Los precios de apertura aplican solo mientras duran.',
+      slots: '✦ <strong>Tarifas de lanzamiento</strong> para los primeros cinco clientes.',
       starterTagline: '"Tu primera identidad 3D"',
       starterLi1: '<span>Base personalizada — colores y edición ligera</span>',
       starterLi2: '<span><strong>1 outfit simple</strong> retexturizado</span>',
       starterLi3: '<span>Entrega lista en <strong>VRChat</strong></span>',
-      starterLabel1: 'Precio apertura', starterLabel2: 'Precio regular',
+      starterLabel1: 'Lanzamiento', starterLabel2: 'Plazo estimado',
       starterHint: '✦ Clic para ver desglose completo',
       debutTagline: '"Marca tu debut con estilo"',
       debutLi1: '<span>Personalización <strong>Estándar</strong> + cabello y elementos corporales</span>',
-      debutLi2: '<span><strong>1 outfit complejo</strong> con PhysBones incluidos</span>',
+      debutLi2: '<span>1 outfit adaptado y <strong>1 accesorio con PhysBones</strong></span>',
       debutLi3: '<span>Menú de expresiones + entrega en <strong>VRChat</strong></span>',
-      debutLabel1: 'Precio apertura', debutLabel2: 'Precio regular',
+      debutLabel1: 'Lanzamiento', debutLabel2: 'Plazo estimado',
       debutHint: '✦ Clic para ver desglose completo',
-      signatureBadge: '✦ Recomendado',
+      debutBadge: '✦ Recomendado',
       signatureTagline: '"Branding completo, impacto real"',
       signatureLi1: '<span>Personalización <strong>Avanzado</strong> + blendshapes faciales</span>',
       signatureLi2: '<span><strong>2 outfits</strong> + 2 assets con PhysBones</span>',
       signatureLi3: '<span>Menú ilustrado + VRM + <strong>icono 2D chibi</strong></span>',
-      signatureLabel1: 'Precio apertura', signatureLabel2: 'Precio regular',
+      signatureLabel1: 'Lanzamiento', signatureLabel2: 'Plazo estimado',
       signatureHint: '✦ Clic para ver desglose completo',
       prestigeBadge: '👑 Premium',
       prestigeTagline: '"El estándar de los grandes creadores"',
-      prestigeLi1: '<span><strong>3 outfits</strong> + 3 assets complejos con PhysBones</span>',
+      prestigeLi1: '<span><strong>3 outfits</strong> y 3 accesorios con PhysBones, uno de alta complejidad</span>',
       prestigeLi2: '<span>VRM + icono 2D + menú ilustrado + <strong>slot prioritario</strong></span>',
       prestigeLi3: '<span>Máximo detalle — tu lore, tu branding, tu identidad</span>',
-      prestigeLabel1: 'Precio apertura', prestigeLabel2: 'Precio regular',
+      prestigeLabel1: 'Lanzamiento', prestigeLabel2: 'Plazo estimado',
       prestigeHint: '✦ Clic para ver desglose completo',
       btnTxtAv: 'Ver servicios individuales — Avatares',
-      avPriceNote: '<strong>✦ Slots de apertura activos — plazas limitadas.</strong> Precios de entrada disponibles mientras queden slots disponibles. Una vez agotados se aplican precios regulares. Todos los precios en <strong>USD</strong>. Reserva tu slot con 50% de anticipo.',
+      avPriceNote: '<strong>Tarifas de lanzamiento en USD · 50% de anticipo.</strong> Las licencias de terceros se cotizan aparte. Los paquetes adaptan bases y prendas existentes. El modelado desde cero se cotiza por separado.',
       avTbl1: {
         title: 'Personalización de Avatar — Base existente',
-        h1: 'Nivel', h2: 'Incluye', h3: 'Regular', h4: 'Apertura',
+        h1: 'Nivel', h2: 'Incluye', h4: 'USD',
         r1c1: 'Starter',     r1c2: 'Retexturizado simple, cambio de colores, ajustes básicos',
         r2c1: 'Básico',      r2c2: 'Edición ligera en Blender, texturas custom, cabello básico',
         r3c1: 'Estándar',    r3c2: 'Edición completa de cuerpo, texturas custom, cabello, elementos corporales',
@@ -2302,7 +2320,7 @@ document.addEventListener('keydown', e => {
       },
       avTbl2: {
         title: 'Ropa y Outfits',
-        h1: 'Nivel', h2: 'Incluye', h3: 'Regular', h4: 'Apertura',
+        h1: 'Nivel', h2: 'Incluye', h4: 'USD',
         r1c1: 'Simple',           r1c2: 'Ajustes menores de prenda ya existente, texturas y materiales',
         r2c1: 'Estándar',         r2c2: 'Edición de la malla de la prenda para alcanzar la estética deseada + texturas y materiales',
         r3c1: 'Complejo',         r3c2: 'Outfit completo, múltiples piezas, edición profunda de forma y materiales',
@@ -2310,20 +2328,20 @@ document.addEventListener('keydown', e => {
       },
       avTbl3: {
         title: 'Assets del Personaje',
-        h1: 'Tipo', h2: 'Ejemplos', h3: 'Regular', h4: 'Apertura',
+        h1: 'Tipo', h2: 'Ejemplos', h4: 'USD',
         r1c1: 'Simple',  r1c2: 'Accesorio pequeño, objeto estático',
         r2c1: 'Medio',   r2c2: 'Slime, arma, criatura, accesorio elaborado',
         r3c1: 'Complejo', r3c2: 'Asset con múltiples partes o animación'
       },
       avTbl4: {
         title: 'Huesos y Physics — PhysBones VRChat',
-        h1: 'Tipo', h2: 'Regular', h3: 'Apertura',
+        h1: 'Tipo', h3: 'USD',
         r1c1: 'Asset simple — cola, accesorio',
         r2c1: 'Asset complejo — alas, slime, múltiples puntos'
       },
       avTbl5: {
         title: 'Menú de Expresiones e Iconos',
-        h1: 'Tipo', h2: 'Regular', h3: 'Apertura',
+        h1: 'Tipo', h3: 'USD',
         r1c1: 'Menú básico',
         r2c1: 'Menú completo con iconos ilustrados personalizados'
       },
@@ -2345,36 +2363,36 @@ document.addEventListener('keydown', e => {
       munDesc: 'Desde una sala íntima hasta un reino completamente original. Diseñado desde cero o con assets según tu visión.',
       hideoutTagline: '"Tu espacio personal"',
       hideoutLi1: '<span>Mundo tipo <strong>sala o habitación</strong> con tu estilo</span>',
-      hideoutLi2: '<span>5 props + espejo + pedestal de avatar</span>',
+      hideoutLi2: '<span>5 decoraciones existentes, espejo y pedestal</span>',
       hideoutLi3: '<span>Iluminación personalizada + subida incluida</span>',
-      hideoutLabel1: 'Precio apertura', hideoutLabel2: 'Precio regular',
+      hideoutLabel1: 'Lanzamiento', hideoutLabel2: 'Plazo estimado',
       hideoutHint: '✦ Clic para ver desglose completo',
       studioBadge: '✦ Recomendado',
       studioTagline: '"Tu escenario de transmisión"',
       studioLi1: '<span><strong>2 zonas</strong> — escenario + lounge para tu comunidad</span>',
-      studioLi2: '<span><strong>Video player</strong> + audio + 10 props personalizados</span>',
+      studioLi2: '<span>Video, audio y <strong>10 decoraciones sencillas</strong></span>',
       studioLi3: '<span>Iluminación mood + subida incluida</span>',
-      studioLabel1: 'Precio apertura', studioLabel2: 'Precio regular',
+      studioLabel1: 'Lanzamiento', studioLabel2: 'Plazo estimado',
       studioHint: '✦ Clic para ver desglose completo',
       landmarkBadge: '👑 Premium',
       landmarkTagline: '"Un mundo que te define"',
       landmarkLi1: '<span><strong>3+ zonas</strong> con assets propios + Udon interactivo</span>',
       landmarkLi2: '<span>Video player + AudioLink + <strong>Quest compatible</strong></span>',
       landmarkLi3: '<span>Iluminación bakeada + slot prioritario</span>',
-      landmarkLabel1: 'Precio apertura', landmarkLabel2: 'Precio regular',
+      landmarkLabel1: 'Lanzamiento', landmarkLabel2: 'Plazo estimado',
       landmarkHint: '✦ Clic para ver desglose completo',
       btnTxtMun: 'Ver servicios individuales — Mundos',
-      munPriceNote: '<strong>✦ Slots de apertura activos — plazas limitadas.</strong> Precios de entrada disponibles mientras queden slots disponibles. Una vez agotados se aplican precios regulares. Todos los precios en <strong>USD</strong>. Reserva tu slot con 50% de anticipo.',
+      munPriceNote: '<strong>Tarifas de lanzamiento en USD · 50% de anticipo.</strong> Las licencias de terceros se cotizan aparte. Acordamos el número de zonas, los objetos y las interacciones antes de reservar.',
       munTbl1: {
         title: 'Mundos VRChat — Servicios Individuales',
-        h1: 'Nivel', h2: 'Incluye', h3: 'Regular', h4: 'Apertura',
+        h1: 'Nivel', h2: 'Incluye', h4: 'USD',
         r1c1: 'Simple',   r1c2: 'Espacio único, assets existentes, iluminación básica',
         r2c1: 'Medio',    r2c2: 'Varios espacios, assets mixtos, interactividad básica',
         r3c1: 'Complejo', r3c2: 'Mundo grande, assets propios, sistemas Udon — según complejidad'
       },
       munTbl2: {
         title: 'Add-ons para Mundos',
-        h1: 'Elemento', h2: 'Regular', h3: 'Apertura',
+        h1: 'Elemento', h3: 'USD',
         r1c1: 'Compatibilidad Quest',
         r2c1: 'Props / assets personalizados (por pieza)',
         r3c1: 'Video player (Pro TV)',
@@ -2400,14 +2418,14 @@ document.addEventListener('keydown', e => {
         'Casa Nekkowa — Bosque (en desarrollo)'
       ],
       btnTxtExt: 'Ver servicios individuales — Extras',
-      extNote: 'Aquí irán próximamente servicios adicionales no relacionados con avatares ni mundos. <strong>Próximamente.</strong>',
+      extNote: 'Elige servicios con el botón <strong>+</strong> para armar tu cotización. Evita duplicar los que ya incluye tu paquete.',
       condLabel: '✦ Términos',
       condTitle: 'Condiciones Generales',
       condDesc: 'Todo lo que necesitas saber antes de comisionar.',
       condCard1Title: 'Pago',
       condCard1Text: '<strong>50% de anticipo</strong> antes de comenzar, 50% restante antes de la entrega final. El anticipo no es reembolsable si el cliente cancela tras la primera etapa aprobada.',
       condCard2Title: 'Revisiones',
-      condCard2Text: 'Hasta <strong>3 revisiones por etapa</strong> de aprobación. Elementos ya aprobados no se rehacen sin costo adicional. Cambios fuera de lo acordado se cotizan aparte.',
+      condCard2Text: 'Incluyo una ronda de cambios en Starter y Hideout, dos en Debut y Studio, y tres en Signature, Prestige y Landmark. Rondas adicionales desde $15 USD. Cotizo por separado los cambios de alcance.',
       condCard3Title: 'Requisitos',
       condCard3Text: 'Para avatares, el cliente llega con <strong>referencia clara</strong> — diseño 2D o descripción detallada. Para mapas se incluye etapa de concepto inicial. Toda comunicación por escrito.',
       condCard4Title: 'Derecho de Admisión',
@@ -2421,7 +2439,7 @@ document.addEventListener('keydown', e => {
       condCard8Title: 'Aceptación de Términos',
       condCard8Text: 'Al realizar una comisión, el cliente <strong>acepta automáticamente</strong> todos los términos y condiciones aquí mencionados. Se recomienda leerlos antes de iniciar cualquier proyecto.',
       condCard9Title: 'Tiempos de Entrega',
-      condCard9Text: 'El tiempo de desarrollo varía según la complejidad del proyecto. El margen estimado es de <strong>2 semanas a 6 meses</strong> a partir de la confirmación del pago inicial. Se informará al cliente de los avances en cada etapa.',
+      condCard9Text: 'Los plazos de cada paquete son estimados. Antes de reservar acordamos el calendario. El trabajo comienza con el anticipo y las referencias completas.',
       contactLabel: '✦ Contacto',
       contactTitle: '¿Listo para comenzar?',
       contactDesc: 'Escríbeme con tu idea y referencia. Con gusto te cotizo y resolvemos cualquier duda antes de comenzar.',
@@ -2436,38 +2454,38 @@ document.addEventListener('keydown', e => {
       avLabel:  '✦ VTuber Avatars (VRChat, VRM, etc...)',
       avTitle:  'Avatar Packages',
       avDesc:   'Visual impact that stands out from the very first second. Choose your entry level and grow from there.',
-      slots:    '🔴 <strong>Limited slots available</strong> — currently only a few spots open. Opening prices apply only while they last.',
+      slots: '✦ <strong>Launch rates</strong> for the first five clients.',
       starterTagline: '"Your first 3D identity"',
       starterLi1: '<span>Custom base — colors and light editing</span>',
       starterLi2: '<span><strong>1 simple outfit</strong> retextured</span>',
       starterLi3: '<span>Ready delivery in <strong>VRChat</strong></span>',
-      starterLabel1: 'Opening price', starterLabel2: 'Regular price',
+      starterLabel1: 'Launch price', starterLabel2: 'Est. delivery',
       starterHint: '✦ Click to see full breakdown',
       debutTagline: '"Make your debut in style"',
       debutLi1: '<span><strong>Standard</strong> customization + hair and body elements</span>',
-      debutLi2: '<span><strong>1 complex outfit</strong> with PhysBones included</span>',
+      debutLi2: '<span>1 fitted outfit and <strong>1 accessory with PhysBones</strong></span>',
       debutLi3: '<span>Expressions menu + delivery in <strong>VRChat</strong></span>',
-      debutLabel1: 'Opening price', debutLabel2: 'Regular price',
+      debutLabel1: 'Launch price', debutLabel2: 'Est. delivery',
       debutHint: '✦ Click to see full breakdown',
-      signatureBadge: '✦ Recommended',
+      debutBadge: '✦ Recommended',
       signatureTagline: '"Complete branding, real impact"',
       signatureLi1: '<span><strong>Advanced</strong> customization + facial blendshapes</span>',
       signatureLi2: '<span><strong>2 outfits</strong> + 2 assets with PhysBones</span>',
       signatureLi3: '<span>Illustrated menu + VRM + <strong>2D chibi icon</strong></span>',
-      signatureLabel1: 'Opening price', signatureLabel2: 'Regular price',
+      signatureLabel1: 'Launch price', signatureLabel2: 'Est. delivery',
       signatureHint: '✦ Click to see full breakdown',
       prestigeBadge: '👑 Premium',
       prestigeTagline: '"The standard for top creators"',
-      prestigeLi1: '<span><strong>3 outfits</strong> + 3 complex assets with PhysBones</span>',
+      prestigeLi1: '<span><strong>3 outfits</strong> and 3 accessories with PhysBones, one complex</span>',
       prestigeLi2: '<span>VRM + 2D icon + illustrated menu + <strong>priority slot</strong></span>',
       prestigeLi3: '<span>Maximum detail — your lore, your branding, your identity</span>',
-      prestigeLabel1: 'Opening price', prestigeLabel2: 'Regular price',
+      prestigeLabel1: 'Launch price', prestigeLabel2: 'Est. delivery',
       prestigeHint: '✦ Click to see full breakdown',
       btnTxtAv: 'View individual services — Avatars',
-      avPriceNote: '<strong>✦ Active opening slots — limited spots.</strong> Entry prices available while slots last. Once sold out, regular prices apply. All prices in <strong>USD</strong>. Reserve your slot with a 50% deposit.',
+      avPriceNote: '<strong>Launch rates in USD · 50% deposit.</strong> Third-party licenses are quoted separately. Packages use existing bases and outfits. Modeling from scratch is quoted separately.',
       avTbl1: {
         title: 'Avatar Customization — Existing Base',
-        h1: 'Level', h2: 'Includes', h3: 'Regular', h4: 'Opening',
+        h1: 'Level', h2: 'Includes', h4: 'USD',
         r1c1: 'Starter',      r1c2: 'Simple retexture, color changes, basic adjustments',
         r2c1: 'Basic',        r2c2: 'Light editing in Blender, custom textures, basic hair',
         r3c1: 'Standard',     r3c2: 'Full body editing, custom textures, hair, body elements',
@@ -2476,7 +2494,7 @@ document.addEventListener('keydown', e => {
       },
       avTbl2: {
         title: 'Clothing & Outfits',
-        h1: 'Level', h2: 'Includes', h3: 'Regular', h4: 'Opening',
+        h1: 'Level', h2: 'Includes', h4: 'USD',
         r1c1: 'Simple',             r1c2: 'Minor adjustments to existing garment, textures and materials',
         r2c1: 'Standard',           r2c2: 'Mesh editing to achieve the desired look + textures and materials',
         r3c1: 'Complex',            r3c2: 'Full outfit, multiple pieces, deep shape and material editing',
@@ -2484,20 +2502,20 @@ document.addEventListener('keydown', e => {
       },
       avTbl3: {
         title: 'Character Assets',
-        h1: 'Type', h2: 'Examples', h3: 'Regular', h4: 'Opening',
+        h1: 'Type', h2: 'Examples', h4: 'USD',
         r1c1: 'Simple',  r1c2: 'Small accessory, static object',
         r2c1: 'Medium',  r2c2: 'Slime, weapon, creature, elaborate accessory',
         r3c1: 'Complex', r3c2: 'Asset with multiple parts or animation'
       },
       avTbl4: {
         title: 'Bones & Physics — PhysBones VRChat',
-        h1: 'Type', h2: 'Regular', h3: 'Opening',
+        h1: 'Type', h3: 'USD',
         r1c1: 'Simple asset — tail, accessory',
         r2c1: 'Complex asset — wings, slime, multiple points'
       },
       avTbl5: {
         title: 'Expressions Menu & Icons',
-        h1: 'Type', h2: 'Regular', h3: 'Opening',
+        h1: 'Type', h3: 'USD',
         r1c1: 'Basic menu',
         r2c1: 'Full menu with custom illustrated icons'
       },
@@ -2520,36 +2538,36 @@ document.addEventListener('keydown', e => {
       munDesc: 'From an intimate room to a fully original kingdom. Designed from scratch or with assets according to your vision.',
       hideoutTagline: '"Your personal space"',
       hideoutLi1: '<span>World type <strong>room or lounge</strong> with your style</span>',
-      hideoutLi2: '<span>5 props + mirror + avatar pedestal</span>',
+      hideoutLi2: '<span>5 existing decorations, mirror and pedestal</span>',
       hideoutLi3: '<span>Custom lighting + upload included</span>',
-      hideoutLabel1: 'Opening price', hideoutLabel2: 'Regular price',
+      hideoutLabel1: 'Launch price', hideoutLabel2: 'Est. delivery',
       hideoutHint: '✦ Click to see full breakdown',
       studioBadge: '✦ Recommended',
       studioTagline: '"Your streaming stage"',
       studioLi1: '<span><strong>2 zones</strong> — stage + lounge for your community</span>',
-      studioLi2: '<span><strong>Video player</strong> + audio + 10 custom props</span>',
+      studioLi2: '<span>Video, audio and <strong>10 simple decorations</strong></span>',
       studioLi3: '<span>Mood lighting + upload included</span>',
-      studioLabel1: 'Opening price', studioLabel2: 'Regular price',
+      studioLabel1: 'Launch price', studioLabel2: 'Est. delivery',
       studioHint: '✦ Click to see full breakdown',
       landmarkBadge: '👑 Premium',
       landmarkTagline: '"A world that defines you"',
       landmarkLi1: '<span><strong>3+ zones</strong> with custom assets + interactive Udon</span>',
       landmarkLi2: '<span>Video player + AudioLink + <strong>Quest compatible</strong></span>',
       landmarkLi3: '<span>Baked lighting + priority slot</span>',
-      landmarkLabel1: 'Opening price', landmarkLabel2: 'Regular price',
+      landmarkLabel1: 'Launch price', landmarkLabel2: 'Est. delivery',
       landmarkHint: '✦ Click to see full breakdown',
       btnTxtMun: 'View individual services — Worlds',
-      munPriceNote: '<strong>✦ Active opening slots — limited spots.</strong> Entry prices available while slots last. Once sold out, regular prices apply. All prices in <strong>USD</strong>. Reserve your slot with a 50% deposit.',
+      munPriceNote: '<strong>Launch rates in USD · 50% deposit.</strong> Third-party licenses are quoted separately. We agree on zones, props and interactions before booking.',
       munTbl1: {
         title: 'VRChat Worlds — Individual Services',
-        h1: 'Level', h2: 'Includes', h3: 'Regular', h4: 'Opening',
+        h1: 'Level', h2: 'Includes', h4: 'USD',
         r1c1: 'Simple',   r1c2: 'Single space, existing assets, basic lighting',
         r2c1: 'Medium',   r2c2: 'Multiple spaces, mixed assets, basic interactivity',
         r3c1: 'Complex',  r3c2: 'Large world, custom assets, Udon systems — based on complexity'
       },
       munTbl2: {
         title: 'World Add-ons',
-        h1: 'Element', h2: 'Regular', h3: 'Opening',
+        h1: 'Element', h3: 'USD',
         r1c1: 'Quest compatibility',
         r2c1: 'Custom props / assets (per piece)',
         r3c1: 'Video player (Pro TV)',
@@ -2575,14 +2593,14 @@ document.addEventListener('keydown', e => {
         'Casa Nekkowa — Forest (in development)'
       ],
       btnTxtExt: 'View individual services — Extras',
-      extNote: 'Additional services not related to avatars or worlds will be listed here soon. <strong>Coming soon.</strong>',
+      extNote: 'Use <strong>+</strong> to build your estimate. Skip services already included in your package.',
       condLabel: '✦ Terms',
       condTitle: 'General Conditions',
       condDesc: 'Everything you need to know before commissioning.',
       condCard1Title: 'Payment',
       condCard1Text: '<strong>50% deposit</strong> before starting, remaining 50% before final delivery. The deposit is non-refundable if the client cancels after the first approved stage.',
       condCard2Title: 'Revisions',
-      condCard2Text: 'Up to <strong>3 revisions per approval stage</strong>. Already approved elements are not redone without additional cost. Changes outside the agreed scope are quoted separately.',
+      condCard2Text: 'Starter and Hideout include one revision round, Debut and Studio two, and Signature, Prestige and Landmark three. Extra rounds start at $15 USD. Scope changes are quoted separately.',
       condCard3Title: 'Requirements',
       condCard3Text: 'For avatars, the client must provide a <strong>clear reference</strong> — 2D design or detailed description. For maps, an initial concept stage is included. All communication in writing.',
       condCard4Title: 'Right of Admission',
@@ -2596,7 +2614,7 @@ document.addEventListener('keydown', e => {
       condCard8Title: 'Acceptance of Terms',
       condCard8Text: 'By placing a commission, the client <strong>automatically agrees</strong> to all terms and conditions stated here. It is recommended to read them before starting any project.',
       condCard9Title: 'Delivery Timeline',
-      condCard9Text: 'Development time varies based on project complexity. The estimated timeframe is <strong>2 weeks to 6 months</strong> from confirmation of the initial payment. The client will be kept informed of progress at each stage.',
+      condCard9Text: 'Package timelines are estimates. We agree on a schedule before booking. Work starts once I receive the deposit and all references.',
       contactLabel: '✦ Contact',
       contactTitle: 'Ready to get started?',
       contactDesc: 'Write to me with your idea and reference. I\'ll be happy to quote you and answer any questions before we begin.',
@@ -2637,7 +2655,7 @@ document.addEventListener('keydown', e => {
       document.getElementById('debutLabel1'),
       document.getElementById('debutLabel2'),
       document.getElementById('debutHint'),
-      document.getElementById('signatureBadge'),
+      document.getElementById('debutBadge'),
       document.getElementById('signatureTagline'),
       document.getElementById('signatureLi1'),
       document.getElementById('signatureLi2'),
@@ -2657,7 +2675,6 @@ document.addEventListener('keydown', e => {
       document.getElementById('avPriceNote'),
       document.getElementById('avTbl1Title'),
       document.getElementById('avTbl1H1'), document.getElementById('avTbl1H2'),
-      document.getElementById('avTbl1H3'), document.getElementById('avTbl1H4'),
       document.getElementById('avTbl1R1C1'), document.getElementById('avTbl1R1C2'),
       document.getElementById('avTbl1R2C1'), document.getElementById('avTbl1R2C2'),
       document.getElementById('avTbl1R3C1'), document.getElementById('avTbl1R3C2'),
@@ -2665,23 +2682,19 @@ document.addEventListener('keydown', e => {
       document.getElementById('avTbl1R5C1'), document.getElementById('avTbl1R5C2'),
       document.getElementById('avTbl2Title'),
       document.getElementById('avTbl2H1'), document.getElementById('avTbl2H2'),
-      document.getElementById('avTbl2H3'), document.getElementById('avTbl2H4'),
       document.getElementById('avTbl2R1C1'), document.getElementById('avTbl2R1C2'),
       document.getElementById('avTbl2R2C1'), document.getElementById('avTbl2R2C2'),
       document.getElementById('avTbl2R3C1'), document.getElementById('avTbl2R3C2'),
       document.getElementById('avTbl2R4C1'), document.getElementById('avTbl2R4C2'),
       document.getElementById('avTbl3Title'),
       document.getElementById('avTbl3H1'), document.getElementById('avTbl3H2'),
-      document.getElementById('avTbl3H3'), document.getElementById('avTbl3H4'),
       document.getElementById('avTbl3R1C1'), document.getElementById('avTbl3R1C2'),
       document.getElementById('avTbl3R2C1'), document.getElementById('avTbl3R2C2'),
       document.getElementById('avTbl3R3C1'), document.getElementById('avTbl3R3C2'),
       document.getElementById('avTbl4Title'),
-      document.getElementById('avTbl4H1'), document.getElementById('avTbl4H2'), document.getElementById('avTbl4H3'),
-      document.getElementById('avTbl4R1C1'), document.getElementById('avTbl4R2C1'),
+      document.getElementById('avTbl4H1'),      document.getElementById('avTbl4R1C1'), document.getElementById('avTbl4R2C1'),
       document.getElementById('avTbl5Title'),
-      document.getElementById('avTbl5H1'), document.getElementById('avTbl5H2'), document.getElementById('avTbl5H3'),
-      document.getElementById('avTbl5R1C1'), document.getElementById('avTbl5R2C1'),
+      document.getElementById('avTbl5H1'),      document.getElementById('avTbl5R1C1'), document.getElementById('avTbl5R2C1'),
       document.getElementById('avTbl6Title'),
       document.getElementById('avTbl6H1'), document.getElementById('avTbl6H2'),
       document.getElementById('avTbl6R1C1'), document.getElementById('avTbl6R2C1'), document.getElementById('avTbl6R3C1'),
@@ -2723,13 +2736,11 @@ document.addEventListener('keydown', e => {
       document.getElementById('munPriceNote'),
       document.getElementById('munTbl1Title'),
       document.getElementById('munTbl1H1'), document.getElementById('munTbl1H2'),
-      document.getElementById('munTbl1H3'), document.getElementById('munTbl1H4'),
       document.getElementById('munTbl1R1C1'), document.getElementById('munTbl1R1C2'),
       document.getElementById('munTbl1R2C1'), document.getElementById('munTbl1R2C2'),
       document.getElementById('munTbl1R3C1'), document.getElementById('munTbl1R3C2'),
       document.getElementById('munTbl2Title'),
-      document.getElementById('munTbl2H1'), document.getElementById('munTbl2H2'), document.getElementById('munTbl2H3'),
-      document.getElementById('munTbl2R1C1'), document.getElementById('munTbl2R2C1'),
+      document.getElementById('munTbl2H1'),      document.getElementById('munTbl2R1C1'), document.getElementById('munTbl2R2C1'),
       document.getElementById('munTbl2R3C1'), document.getElementById('munTbl2R4C1'),
       document.getElementById('munTbl2R5C1'), document.getElementById('munTbl2R6C1'),
       document.getElementById('munPortLabel'),
@@ -2793,7 +2804,7 @@ document.addEventListener('keydown', e => {
       document.getElementById('debutLabel1').textContent   = t.debutLabel1;
       document.getElementById('debutLabel2').textContent   = t.debutLabel2;
       document.getElementById('debutHint').textContent     = t.debutHint;
-      document.getElementById('signatureBadge').textContent  = t.signatureBadge;
+      document.getElementById('debutBadge').textContent  = t.debutBadge;
       document.getElementById('signatureTagline').textContent = t.signatureTagline;
       document.getElementById('signatureLi1').innerHTML    = t.signatureLi1;
       document.getElementById('signatureLi2').innerHTML    = t.signatureLi2;
@@ -2815,7 +2826,6 @@ document.addEventListener('keydown', e => {
       document.getElementById('avTbl1Title').textContent = tb1.title;
       document.getElementById('avTbl1H1').textContent    = tb1.h1;
       document.getElementById('avTbl1H2').textContent    = tb1.h2;
-      document.getElementById('avTbl1H3').textContent    = tb1.h3;
       document.getElementById('avTbl1H4').textContent    = tb1.h4;
       document.getElementById('avTbl1R1C1').textContent  = tb1.r1c1;
       document.getElementById('avTbl1R1C2').textContent  = tb1.r1c2;
@@ -2831,7 +2841,6 @@ document.addEventListener('keydown', e => {
       document.getElementById('avTbl2Title').textContent = tb2.title;
       document.getElementById('avTbl2H1').textContent    = tb2.h1;
       document.getElementById('avTbl2H2').textContent    = tb2.h2;
-      document.getElementById('avTbl2H3').textContent    = tb2.h3;
       document.getElementById('avTbl2H4').textContent    = tb2.h4;
       document.getElementById('avTbl2R1C1').textContent  = tb2.r1c1;
       document.getElementById('avTbl2R1C2').textContent  = tb2.r1c2;
@@ -2845,7 +2854,6 @@ document.addEventListener('keydown', e => {
       document.getElementById('avTbl3Title').textContent = tb3.title;
       document.getElementById('avTbl3H1').textContent    = tb3.h1;
       document.getElementById('avTbl3H2').textContent    = tb3.h2;
-      document.getElementById('avTbl3H3').textContent    = tb3.h3;
       document.getElementById('avTbl3H4').textContent    = tb3.h4;
       document.getElementById('avTbl3R1C1').textContent  = tb3.r1c1;
       document.getElementById('avTbl3R1C2').textContent  = tb3.r1c2;
@@ -2856,14 +2864,12 @@ document.addEventListener('keydown', e => {
       var tb4 = t.avTbl4;
       document.getElementById('avTbl4Title').textContent = tb4.title;
       document.getElementById('avTbl4H1').textContent    = tb4.h1;
-      document.getElementById('avTbl4H2').textContent    = tb4.h2;
       document.getElementById('avTbl4H3').textContent    = tb4.h3;
       document.getElementById('avTbl4R1C1').textContent  = tb4.r1c1;
       document.getElementById('avTbl4R2C1').textContent  = tb4.r2c1;
       var tb5 = t.avTbl5;
       document.getElementById('avTbl5Title').textContent = tb5.title;
       document.getElementById('avTbl5H1').textContent    = tb5.h1;
-      document.getElementById('avTbl5H2').textContent    = tb5.h2;
       document.getElementById('avTbl5H3').textContent    = tb5.h3;
       document.getElementById('avTbl5R1C1').textContent  = tb5.r1c1;
       document.getElementById('avTbl5R2C1').textContent  = tb5.r2c1;
@@ -2916,7 +2922,6 @@ document.addEventListener('keydown', e => {
       document.getElementById('munTbl1Title').textContent = mt1.title;
       document.getElementById('munTbl1H1').textContent    = mt1.h1;
       document.getElementById('munTbl1H2').textContent    = mt1.h2;
-      document.getElementById('munTbl1H3').textContent    = mt1.h3;
       document.getElementById('munTbl1H4').textContent    = mt1.h4;
       document.getElementById('munTbl1R1C1').textContent  = mt1.r1c1;
       document.getElementById('munTbl1R1C2').textContent  = mt1.r1c2;
@@ -2927,7 +2932,6 @@ document.addEventListener('keydown', e => {
       var mt2 = t.munTbl2;
       document.getElementById('munTbl2Title').textContent = mt2.title;
       document.getElementById('munTbl2H1').textContent    = mt2.h1;
-      document.getElementById('munTbl2H2').textContent    = mt2.h2;
       document.getElementById('munTbl2H3').textContent    = mt2.h3;
       document.getElementById('munTbl2R1C1').textContent  = mt2.r1c1;
       document.getElementById('munTbl2R2C1').textContent  = mt2.r2c1;
@@ -2970,6 +2974,11 @@ document.addEventListener('keydown', e => {
       document.getElementById('contactNote').innerHTML      = t.contactNote;
       document.getElementById('footerText').textContent     = t.footerText;
       window.currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-es][data-en]').forEach(el => el.textContent = el.dataset[lang]);
+      document.querySelector('.cart-title').textContent = lang === 'en' ? '✦ Estimate' : '✦ Cotización';
+      document.querySelector('.cart-clear').textContent = lang === 'en' ? 'Clear' : 'Vaciar';
+      renderCart();
       els.forEach(function(el) { el.style.opacity = '1'; });
     }, 200);
 
@@ -3030,12 +3039,12 @@ document.addEventListener('keydown', e => {
         <span class="modal-total-val" id="mSumVal"></span>
       </div>
       <div class="modal-total-row">
-        <span class="modal-total-label" id="mOpenLabel">Precio apertura</span>
+        <span class="modal-total-label" id="mOpenLabel">Lanzamiento</span>
         <span class="modal-total-val hi" id="mOpenVal"></span>
       </div>
       <div class="modal-saving" id="mSaving"></div>
     </div>
-    <p class="modal-legend" id="mLegend">✦ Los precios del paquete se calculan tomando el punto medio de los rangos de cada servicio individual, por lo que el total puede variar ligeramente según la complejidad real de tu proyecto. El precio de apertura refleja un descuento aplicado mientras haya slots disponibles. Todos los precios en USD.</p>
+    <p class="modal-legend" id="mLegend"></p>
   </div>
 </div>
 
